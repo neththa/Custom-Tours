@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Custom Tours | Safe Tour... To The Right Destination — Sri Lanka</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-item {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer layout rules protected against scroll-reveal hiding or collapse */
+    footer.site-footer {
+      display: block;
+      width: 100%;
+      clear: both;
+      position: relative;
+      z-index: 2;
+      opacity: 1 !important;
+      visibility: visible !important;
+      transform: none !important;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 2rem;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .footer-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.75rem;
+      }
+    }
+  </style>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            charcoal: {
+              950: '#090A0F',
+              900: '#111319',
+              800: '#181B24',
+              700: '#242936',
+            },
+            gold: {
+              300: '#FDE047',
+              400: '#FACC15',
+              500: '#F59E0B',
+              600: '#D97706',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-charcoal-950 text-zinc-100 font-sans antialiased selection:bg-gold-400 selection:text-charcoal-950 overflow-x-hidden">
+
+  <!-- Toast Notification Container (Replaces alert()) -->
+  <div id="toastContainer" class="fixed top-20 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+
+  <!-- Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-charcoal-950/90 backdrop-blur-md border-b border-gold-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand Logo -->
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-gold-300 via-gold-400 to-emerald-400 flex items-center justify-center text-charcoal-950 font-extrabold text-xl shadow-lg shadow-gold-500/25 group-hover:scale-105 transition-transform">
+            <i class="fa-solid fa-compass"></i>
+          </div>
+          <div>
+            <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-white">Custom <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-300 to-amber-400">Tours</span></span>
+            <span class="hidden sm:block text-[11px] text-zinc-400 tracking-wide -mt-0.5">Safe tour... To the right destination</span>
+          </div>
+        </a>
+
+        <!-- Desktop Menu -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-zinc-300">
+          <a href="#booking" class="hover:text-gold-400 transition-colors">Fare &amp; Booking</a>
+          <a href="#wagon-r-facilities" class="hover:text-gold-400 transition-colors">Wagon R Facilities</a>
+          <a href="#services" class="hover:text-gold-400 transition-colors">Services</a>
+          <a href="#packages" class="hover:text-gold-400 transition-colors">Tour Packages</a>
+          <a href="#contact" class="hover:text-gold-400 transition-colors">Contact</a>
+        </nav>
+
+        <!-- Actions: Booking & Phone Number Only -->
+        <div class="flex items-center gap-2 sm:gap-2.5">
+          <a href="#booking" class="px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-charcoal-800 hover:bg-charcoal-700 border border-gold-500/35 text-gold-300 font-bold text-xs sm:text-sm transition-all">
+            Booking
+          </a>
+
+          <a href="tel:+94718713078" class="flex items-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-gradient-to-r from-gold-400 to-amber-500 hover:from-gold-300 hover:to-gold-400 text-charcoal-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-gold-500/25 transition-all">
+            <i class="fa-solid fa-phone-volume"></i>
+            <span>071 871 3078</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section & Interactive Trip / Fare Estimator -->
+  <section id="booking" class="relative pt-8 pb-16 sm:pt-12 sm:pb-24 overflow-hidden">
+    <!-- Rich Golden-Amber & Emerald Ambient Glows -->
+    <div class="absolute -top-10 left-1/4 w-[28rem] h-[28rem] bg-gold-500/15 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 right-1/5 w-[26rem] h-[26rem] bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+
+        <!-- Left Column: Custom Tours Brand Messaging -->
+        <div class="lg:col-span-5 space-y-6 pt-2 reveal-item">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-gold-500/15 to-emerald-500/15 border border-gold-500/40 text-gold-300 text-xs sm:text-sm font-semibold">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>Colombo &amp; Islandwide Sri Lanka Cab &amp; Tour Service</span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[50px] leading-[1.12] tracking-tight text-white">
+            <span>Safe Tour...</span>
+            <span class="block text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-amber-400 to-emerald-400">To The Right Destination</span>
+          </h1>
+
+          <p class="text-zinc-300 text-base sm:text-lg leading-relaxed">
+            Your trusted travel partner in Sri Lanka. Whether you need a prompt BIA Katunayake airport pickup, a Colombo city tour, or a memorable family trip to Sigiriya, Kandy, or Galle—travel in our clean, comfortable, air-conditioned Suzuki Custom Wagon R.
+          </p>
+
+          <!-- Key Trust Badges -->
+          <div class="grid grid-cols-3 gap-3 pt-1">
+            <div class="p-3.5 rounded-2xl bg-gradient-to-b from-charcoal-900 to-charcoal-950 border border-gold-500/25 shadow-lg">
+              <div class="text-transparent bg-clip-text bg-gradient-to-r from-gold-300 to-amber-400 text-lg font-extrabold font-display">24 / 7</div>
+              <div class="text-xs text-zinc-400 mt-0.5">Airport &amp; City Hires</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-gradient-to-b from-charcoal-900 to-charcoal-950 border border-emerald-500/25 shadow-lg">
+              <div class="text-transparent bg-clip-text bg-gradient-to-r from-gold-300 to-emerald-400 text-lg font-extrabold font-display">100%</div>
+              <div class="text-xs text-zinc-400 mt-0.5">Clean &amp; A/C Wagon R</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-gradient-to-b from-charcoal-900 to-charcoal-950 border border-gold-500/25 shadow-lg">
+              <div class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-gold-500 text-lg font-extrabold font-display">Friendly</div>
+              <div class="text-xs text-zinc-400 mt-0.5">Local Chauffeur</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Upgraded Interactive Trip & Auto-Distance Fare Estimator -->
+        <div class="lg:col-span-7 reveal-item">
+          <div class="bg-gradient-to-b from-charcoal-900 via-charcoal-900 to-charcoal-950 border border-gold-500/30 rounded-3xl p-5 sm:p-8 shadow-2xl shadow-gold-500/5 relative overflow-hidden">
+            <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-gold-400 via-amber-400 to-emerald-400"></div>
+
+            <!-- Header -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-5 border-b border-zinc-800/80">
+              <div>
+                <h2 class="font-display font-bold text-xl sm:text-2xl text-white">Instant Trip &amp; Fare Estimator</h2>
+                <p class="text-xs sm:text-sm text-zinc-400">Enter your locations — road distance &amp; estimated LKR fare calculate automatically</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-gradient-to-r from-gold-500/15 to-emerald-500/15 border border-gold-500/35 text-gold-300 text-[11px] font-semibold">
+                <i class="fa-solid fa-wand-magic-sparkles mr-1 text-emerald-400"></i> Auto Road Distance
+              </span>
+            </div>
+
+            <!-- Step 1: Service Type Selector -->
+            <div class="mt-5">
+              <div class="flex items-center justify-between mb-2.5">
+                <label class="text-xs font-bold uppercase tracking-wider text-zinc-300 flex items-center gap-2">
+                  <span class="w-5 h-5 rounded-full bg-gradient-to-r from-gold-400 to-amber-500 text-charcoal-950 text-[11px] font-extrabold inline-flex items-center justify-center">1</span>
+                  <span>Select Trip / Service Type</span>
+                </label>
+                <span id="tripModeBadge" class="text-[11px] text-emerald-400 font-semibold">One-Way Transfer</span>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2" id="serviceTypeGrid">
+                <button type="button" data-service="airport" onclick="setServiceType('airport')" class="service-tab py-2.5 px-3 rounded-xl text-xs font-bold transition-all bg-gradient-to-r from-gold-400 to-amber-400 text-charcoal-950 shadow-md shadow-gold-500/20 text-left flex items-center gap-2">
+                  <i class="fa-solid fa-plane-arrival"></i> <span>Airport Pickup / Drop</span>
+                </button>
+                <button type="button" data-service="short" onclick="setServiceType('short')" class="service-tab py-2.5 px-3 rounded-xl text-xs font-semibold transition-all bg-charcoal-950 border border-zinc-800 text-zinc-300 hover:border-gold-500/40 hover:text-white text-left flex items-center gap-2">
+                  <i class="fa-solid fa-location-arrow text-gold-400"></i> <span>Short Distance Hire</span>
+                </button>
+                <button type="button" data-service="city" onclick="setServiceType('city')" class="service-tab py-2.5 px-3 rounded-xl text-xs font-semibold transition-all bg-charcoal-950 border border-zinc-800 text-zinc-300 hover:border-gold-500/40 hover:text-white text-left flex items-center gap-2">
+                  <i class="fa-solid fa-city text-gold-400"></i> <span>City Tour</span>
+                </button>
+                <button type="button" data-service="oneday" onclick="setServiceType('oneday')" class="service-tab py-2.5 px-3 rounded-xl text-xs font-semibold transition-all bg-charcoal-950 border border-zinc-800 text-zinc-300 hover:border-gold-500/40 hover:text-white text-left flex items-center gap-2">
+                  <i class="fa-solid fa-sun text-gold-400"></i> <span>One Day Tour</span>
+                </button>
+                <button type="button" data-service="longdistance" onclick="setServiceType('longdistance')" class="service-tab py-2.5 px-3 rounded-xl text-xs font-semibold transition-all bg-charcoal-950 border border-zinc-800 text-zinc-300 hover:border-gold-500/40 hover:text-white text-left flex items-center gap-2">
+                  <i class="fa-solid fa-route text-gold-400"></i> <span>Long Distance Tour</span>
+                </button>
+                <button type="button" data-service="family" onclick="setServiceType('family')" class="service-tab py-2.5 px-3 rounded-xl text-xs font-semibold transition-all bg-charcoal-950 border border-zinc-800 text-zinc-300 hover:border-gold-500/40 hover:text-white text-left flex items-center gap-2">
+                  <i class="fa-solid fa-people-roof text-gold-400"></i> <span>Family Tour</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 2: Connected Route Inputs with Swap Button (No manual km input needed) -->
+            <div class="mt-5">
+              <div class="flex items-center justify-between mb-2.5">
+                <label class="text-xs font-bold uppercase tracking-wider text-zinc-300 flex items-center gap-2">
+                  <span class="w-5 h-5 rounded-full bg-gradient-to-r from-gold-400 to-amber-500 text-charcoal-950 text-[11px] font-extrabold inline-flex items-center justify-center">2</span>
+                  <span>Enter Pickup & Drop-off Locations</span>
+                </label>
+                <a id="googleMapsRouteLink" href="https://www.google.com/maps/dir/?api=1&origin=Colombo+Fort%2C+Sri+Lanka&destination=BIA+Katunayake+Airport%2C+Sri+Lanka&travelmode=driving" target="_blank" rel="noopener noreferrer"
+                  class="text-[11px] font-semibold text-gold-400 hover:text-gold-300 flex items-center gap-1 transition-colors">
+                  <i class="fa-solid fa-map-location-dot"></i>
+                  <span>View Route on Google Maps</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+                </a>
+              </div>
+
+              <div class="relative bg-charcoal-950 border border-zinc-800 rounded-2xl p-3.5 sm:p-4 space-y-3">
+                <!-- Pickup Input -->
+                <div class="relative">
+                  <label class="block text-[10px] font-semibold uppercase tracking-wider text-zinc-400 mb-1 pl-9">Pickup Location</label>
+                  <div class="relative flex items-center">
+                    <span class="absolute left-3 w-3 h-3 rounded-full bg-emerald-400 ring-4 ring-emerald-400/20"></span>
+                    <input id="pickupInput" list="slLocations" type="text" value="Colombo Fort" placeholder="Type any city or town (e.g., Colombo Fort, Dehiwala)"
+                      oninput="handleLocationInput()" onchange="triggerAutoRouteDistance()"
+                      class="w-full pl-9 pr-9 py-2.5 bg-charcoal-900 border border-zinc-700/80 focus:border-gold-400 focus:ring-2 focus:ring-gold-400/20 rounded-xl text-sm text-white placeholder-zinc-500 outline-none transition-all" />
+                    <button type="button" onclick="clearLocationField('pickupInput')" class="absolute right-2.5 text-zinc-500 hover:text-zinc-300 text-xs p-1" title="Clear">
+                      <i class="fa-solid fa-circle-xmark"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Vertical Route Connector & Swap Button -->
+                <div class="relative flex items-center justify-between pl-4 pr-1">
+                  <div class="h-4 border-l-2 border-dashed border-gold-500/40"></div>
+                  <button type="button" onclick="swapLocations()" title="Swap Pickup & Drop-off"
+                    class="px-3 py-1 rounded-full bg-charcoal-800 hover:bg-gold-400 text-gold-300 hover:text-charcoal-950 border border-gold-500/30 text-[11px] font-semibold transition-all flex items-center gap-1.5 shadow">
+                    <i class="fa-solid fa-arrows-up-down"></i>
+                    <span>Swap</span>
+                  </button>
+                </div>
+
+                <!-- Drop-off Input -->
+                <div class="relative">
+                  <label class="block text-[10px] font-semibold uppercase tracking-wider text-zinc-400 mb-1 pl-9">Drop-off / Destination</label>
+                  <div class="relative flex items-center">
+                    <span class="absolute left-3 w-3 h-3 rounded-sm bg-gold-400 ring-4 ring-gold-400/20"></span>
+                    <input id="dropoffInput" list="slLocations" type="text" value="BIA Katunayake Airport" placeholder="Type destination (e.g., BIA Airport, Sigiriya, Galle)"
+                      oninput="handleLocationInput()" onchange="triggerAutoRouteDistance()"
+                      class="w-full pl-9 pr-9 py-2.5 bg-charcoal-900 border border-zinc-700/80 focus:border-gold-400 focus:ring-2 focus:ring-gold-400/20 rounded-xl text-sm text-white placeholder-zinc-500 outline-none transition-all" />
+                    <button type="button" onclick="clearLocationField('dropoffInput')" class="absolute right-2.5 text-zinc-500 hover:text-zinc-300 text-xs p-1" title="Clear">
+                      <i class="fa-solid fa-circle-xmark"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Live Route Calculation Status Bar -->
+                <div class="pt-2 border-t border-zinc-800/80 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div id="routeCalcStatus" class="flex items-center gap-2 text-emerald-400 font-medium">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Auto-calculated via road route</span>
+                  </div>
+                  <div class="flex items-center gap-3 text-zinc-300 font-semibold">
+                    <span class="px-2.5 py-1 rounded-lg bg-charcoal-900 border border-gold-500/25">
+                      <i class="fa-solid fa-road text-gold-400 mr-1"></i>
+                      <span id="autoDistanceBadge">34 km</span>
+                    </span>
+                    <span class="px-2.5 py-1 rounded-lg bg-charcoal-900 border border-emerald-500/25">
+                      <i class="fa-regular fa-clock text-emerald-400 mr-1"></i>
+                      <span id="autoDurationBadge">~42 mins</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <datalist id="slLocations">
+                <option value="Colombo Fort">
+                <option value="BIA Katunayake Airport">
+                <option value="Mattala Airport (HRI)">
+                <option value="Maharagama">
+                <option value="Nugegoda">
+                <option value="Dehiwala">
+                <option value="Mount Lavinia">
+                <option value="Panadura">
+                <option value="Kalutara">
+                <option value="Moratuwa">
+                <option value="Homagama">
+                <option value="Kottawa">
+                <option value="Battaramulla">
+                <option value="Negombo">
+                <option value="Sigiriya">
+                <option value="Dambulla">
+                <option value="Kandy">
+                <option value="Galle">
+                <option value="Unawatuna">
+                <option value="Bentota">
+                <option value="Hikkaduwa">
+                <option value="Mirissa">
+                <option value="Matara">
+                <option value="Ella">
+                <option value="Nuwara Eliya">
+                <option value="Anuradhapura">
+                <option value="Polonnaruwa">
+                <option value="Trincomalee">
+                <option value="Yala">
+                <option value="Jaffna">
+              </datalist>
+            </div>
+
+            <!-- Step 3: Date, Passengers & Dedicated Suzuki Custom Wagon R Badge -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5 mt-4 items-stretch">
+              <div class="sm:col-span-4">
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Travel Date</label>
+                <input id="pickupDate" type="date"
+                  class="w-full px-3.5 py-2.5 bg-charcoal-950 border border-zinc-700 focus:border-gold-400 rounded-xl text-sm text-white outline-none" />
+              </div>
+
+              <div class="sm:col-span-3">
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Passengers</label>
+                <select id="passengerCount"
+                  class="w-full px-3 py-2.5 bg-charcoal-950 border border-zinc-700 focus:border-gold-400 rounded-xl text-sm text-white outline-none">
+                  <option value="1 Passenger">1 Pax</option>
+                  <option value="2 Passengers">2 Pax</option>
+                  <option value="3 Passengers" selected>3 Pax</option>
+                  <option value="4 Passengers">4 Pax (Max)</option>
+                </select>
+              </div>
+
+              <!-- Single Dedicated Vehicle Card -->
+              <div class="sm:col-span-5">
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Assigned Vehicle</label>
+                <div class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-gold-500/15 to-amber-500/10 border border-gold-400/50 flex items-center gap-3 h-[42px]">
+                  <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-gold-300 to-amber-500 text-charcoal-950 flex items-center justify-center text-xs font-bold shrink-0">
+                    <i class="fa-solid fa-car-side"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-xs font-extrabold text-white truncate">Suzuki Custom Wagon R</div>
+                    <div class="text-[10px] text-gold-300 truncate">Full A/C • Up to 4 Passengers</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Fare Estimate & WhatsApp Action Card -->
+            <div class="mt-6 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-gold-500/15 via-charcoal-900 to-emerald-500/15 border border-gold-400/45 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 text-xs text-zinc-300">
+                  <span id="summaryRouteText" class="font-bold text-white">Colombo Fort → BIA Katunayake Airport</span>
+                  <span class="text-zinc-500">•</span>
+                  <span id="summaryDistanceText" class="text-gold-400 font-semibold">34 km (One-Way)</span>
+                </div>
+                <div class="mt-1.5 flex flex-wrap items-baseline gap-2">
+                  <span class="text-[11px] font-bold text-gold-400 uppercase tracking-wider">Estimated Fare:</span>
+                  <span id="estimatedFareDisplay" class="font-display font-extrabold text-2xl sm:text-[26px] text-transparent bg-clip-text bg-gradient-to-r from-white via-gold-200 to-emerald-300">LKR 4,100 – 4,600</span>
+                </div>
+                <p id="fareBreakdownText" class="text-[11px] text-zinc-400 mt-0.5">Suzuki Custom Wagon R • Instant WhatsApp booking confirmation</p>
+              </div>
+
+              <div class="flex flex-col gap-2 shrink-0">
+                <a id="waDirectLink" href="https://wa.me/94718713078?text=Hello%20Custom%20Tours!" target="_blank" rel="noopener noreferrer" onclick="recordWhatsAppBooking()" class="px-5 py-3.5 rounded-xl bg-gradient-to-r from-emerald-400 to-emerald-500 hover:from-emerald-300 hover:to-emerald-400 text-charcoal-950 font-extrabold text-sm shadow-lg shadow-emerald-500/25 transition-all flex items-center justify-center gap-2">
+                  <i class="fa-brands fa-whatsapp text-lg"></i>
+                  <span>Book via WhatsApp</span>
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- REDESIGNED SECTION: Suzuki Custom Wagon R Facilities Showcase         -->
+  <!-- Matches the clean dark card grid style with bold, scannable cards     -->
+  <!-- ===================================================================== -->
+  <section id="wagon-r-facilities" class="py-16 sm:py-24 bg-charcoal-950 border-t border-gold-500/20 relative overflow-hidden">
+    <div class="absolute top-12 right-0 w-96 h-96 bg-gold-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <!-- Centered Section Header (Matching Reference Style) -->
+      <div class="text-center max-w-3xl mx-auto mb-12 reveal-item">
+        <span class="text-gold-400 font-bold text-xs uppercase tracking-[0.2em]">OUR VEHICLE &amp; FACILITIES</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white mt-2.5 tracking-tight">
+          Suzuki Custom Wagon R Facilities
+        </h2>
+        <p class="text-sm sm:text-base text-zinc-400 mt-3 leading-relaxed">
+          Experience modern comfort, safety, and reliability in our flagship <strong class="text-gold-300">Black Edition Suzuki Custom Wagon R</strong>—equipped for smooth airport transfers, city rides, and island-wide tours.
+        </p>
+      </div>
+
+      <!-- Top Spotlight Strip: Visual Vehicle Preview + Quick Spec Pills -->
+      <div class="mb-8 p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-charcoal-900 via-gold-500/10 to-charcoal-900 border border-gold-500/35 flex flex-col lg:flex-row items-center justify-between gap-8 shadow-xl reveal-item">
+        <div class="flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left">
+          <!-- Custom Black Suzuki Wagon R Vector Illustration -->
+          <div class="w-56 sm:w-64 p-4 rounded-2xl bg-charcoal-950 border border-gold-500/30 shrink-0">
+            <svg viewBox="0 0 320 145" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="160" cy="126" rx="124" ry="10" fill="#000000" fill-opacity="0.65"/>
+              <path d="M44 102L52 46C55 34 64 28 76 28H214C226 28 236 34 242 46L266 64C275 70 280 78 280 88V98C280 103 276 107 271 107H50C45 107 43 105 44 102Z" fill="#141418" stroke="#FACC15" stroke-width="2.5"/>
+              <path d="M78 24H212" stroke="#A1A1AA" stroke-width="3" stroke-linecap="round"/>
+              <path d="M68 36H136V64H59L68 36Z" fill="#090A0F" stroke="#52525B" stroke-width="1.8"/>
+              <path d="M144 36H210C217 36 223 40 227 46L236 64H144V36Z" fill="#090A0F" stroke="#52525B" stroke-width="1.8"/>
+              <path d="M268 72H279V84H266L268 72Z" fill="#FDE047"/>
+              <path d="M277 87H280V97H277V87Z" fill="#E4E4E7"/>
+              <path d="M62 76H252" stroke="#FACC15" stroke-opacity="0.55" stroke-width="1.5" stroke-linecap="round"/>
+              <rect x="115" y="71" width="12" height="3.5" rx="1.75" fill="#D4D4D8"/>
+              <rect x="182" y="71" width="12" height="3.5" rx="1.75" fill="#D4D4D8"/>
+              <circle cx="92" cy="107" r="20" fill="#090A0F" stroke="#FACC15" stroke-width="3"/>
+              <circle cx="92" cy="107" r="10" fill="#27272A" stroke="#A1A1AA" stroke-width="1.5"/>
+              <circle cx="92" cy="107" r="3.5" fill="#FACC15"/>
+              <circle cx="232" cy="107" r="20" fill="#090A0F" stroke="#FACC15" stroke-width="3"/>
+              <circle cx="232" cy="107" r="10" fill="#27272A" stroke="#A1A1AA" stroke-width="1.5"/>
+              <circle cx="232" cy="107" r="3.5" fill="#FACC15"/>
+            </svg>
+          </div>
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-xs font-bold mb-2">
+              <i class="fa-solid fa-circle-check"></i> Ready for Islandwide Hires & Tours
+            </div>
+            <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-white">Suzuki Custom Wagon R <span class="text-gold-400">(Hybrid)</span></h3>
+            <p class="text-sm text-zinc-300 mt-1.5 max-w-xl">
+              High-roof cabin design with extra headroom, smooth suspension, and whisper-quiet hybrid performance for effortless travel anywhere in Sri Lanka.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0 w-full sm:w-auto">
+          <a href="#booking" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-gold-400 to-amber-500 hover:from-gold-300 hover:to-gold-400 text-charcoal-950 font-extrabold text-sm text-center shadow-lg shadow-gold-500/20 transition-all">
+            <i class="fa-solid fa-calculator mr-1.5"></i> Calculate Your Fare
+          </a>
+          <a href="https://wa.me/94718713078?text=Hello%20Custom%20Tours%2C%20I%20would%20like%20to%20check%20date%20availability%20for%20the%20Suzuki%20Custom%20Wagon%20R." target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-xl bg-charcoal-950 hover:bg-charcoal-800 border border-emerald-500/40 text-emerald-300 font-bold text-sm text-center transition-all">
+            <i class="fa-brands fa-whatsapp mr-1.5"></i> Check Date Availability
+          </a>
+        </div>
+      </div>
+
+      <!-- 6 Large Scannable Vehicle Facility Cards (Exact Card Style from Attached Screenshot) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Facility 1 -->
+        <div class="p-7 rounded-3xl bg-charcoal-900 border border-zinc-800/90 hover:border-gold-400/60 transition-all group flex flex-col justify-between shadow-lg reveal-item">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-gold-500/15 border border-gold-500/25 text-gold-400 flex items-center justify-center text-xl mb-5 group-hover:bg-gold-400 group-hover:text-charcoal-950 transition-colors">
+              <i class="fa-solid fa-snowflake"></i>
+            </div>
+            <h3 class="font-display font-extrabold text-xl text-white">Full Climate Control A/C</h3>
+            <p class="text-sm text-zinc-400 mt-2.5 leading-relaxed">
+              Powerful, well-maintained automatic air-conditioning keeps the entire cabin cool and comfortable through Sri Lanka’s tropical weather.
+            </p>
+          </div>
+          <div class="mt-5 text-xs font-bold text-gold-400 flex items-center gap-1.5">
+            <span>Included on all rides</span> <i class="fa-solid fa-check"></i>
+          </div>
+        </div>
+
+        <!-- Facility 2 -->
+        <div class="p-7 rounded-3xl bg-charcoal-900 border border-zinc-800/90 hover:border-gold-400/60 transition-all group flex flex-col justify-between shadow-lg reveal-item">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-gold-500/15 border border-gold-500/25 text-gold-400 flex items-center justify-center text-xl mb-5 group-hover:bg-gold-400 group-hover:text-charcoal-950 transition-colors">
+              <i class="fa-solid fa-users"></i>
+            </div>
+            <h3 class="font-display font-extrabold text-xl text-white">Comfortable 4-Seater Cabin</h3>
+            <p class="text-sm text-zinc-400 mt-2.5 leading-relaxed">
+              Signature tall-boy roof height, generous legroom, and plush cushioned seating for up to 4 adult passengers on short or long trips.
+            </p>
+          </div>
+          <div class="mt-5 text-xs font-bold text-gold-400 flex items-center gap-1.5">
+            <span>Ideal for families &amp; couples</span> <i class="fa-solid fa-check"></i>
+          </div>
+        </div>
+
+        <!-- Facility 3 -->
+        <div class="p-7 rounded-3xl bg-charcoal-900 border border-zinc-800/90 hover:border-gold-400/60 transition-all group flex flex-col justify-between shadow-lg reveal-item">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-gold-500/15 border border-gold-500/25 text-gold-400 flex items-center justify-center text-xl mb-5 group-hover:bg-gold-400 group-hover:text-charcoal-950 transition-colors">
+              <i class="fa-solid fa-sparkles"></i>
+            </div>
+            <h3 class="font-display font-extrabold text-xl text-white">Clean &amp; Sanitized Interior</h3>
+            <p class="text-sm text-zinc-400 mt-2.5 leading-relaxed">
+              Spotless, fresh-smelling interior cleaned before every hire, with strict mechanical maintenance for total peace of mind.
+            </p>
+          </div>
+          <div class="mt-5 text-xs font-bold text-gold-400 flex items-center gap-1.5">
+            <span>100% Hygiene &amp; Safety Standard</span> <i class="fa-solid fa-check"></i>
+          </div>
+        </div>
+
+        <!-- Facility 4 -->
+        <div class="p-7 rounded-3xl bg-charcoal-900 border border-zinc-800/90 hover:border-gold-400/60 transition-all group flex flex-col justify-between shadow-lg reveal-item">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-gold-500/15 border border-gold-500/25 text-gold-400 flex items-center justify-center text-xl mb-5 group-hover:bg-gold-400 group-hover:text-charcoal-950 transition-colors">
+              <i class="fa-solid fa-suitcase-rolling"></i>
+            </div>
+            <h3 class="font-display font-extrabold text-xl text-white">Airport Luggage Space</h3>
+            <p class="text-sm text-zinc-400 mt-2.5 leading-relaxed">
+              Practical rear cargo area and flexible folding seats designed to accommodate suitcases and travel bags for Katunayake BIA transfers.
+            </p>
+          </div>
+          <div class="mt-5 text-xs font-bold text-gold-400 flex items-center gap-1.5">
+            <span>Airport transfer ready</span> <i class="fa-solid fa-check"></i>
+          </div>
+        </div>
+
+        <!-- Facility 5 -->
+        <div class="p-7 rounded-3xl bg-charcoal-900 border border-zinc-800/90 hover:border-gold-400/60 transition-all group flex flex-col justify-between shadow-lg reveal-item">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-gold-500/15 border border-gold-500/25 text-gold-400 flex items-center justify-center text-xl mb-5 group-hover:bg-gold-400 group-hover:text-charcoal-950 transition-colors">
+              <i class="fa-solid fa-user-shield"></i>
+            </div>
+            <h3 class="font-display font-extrabold text-xl text-white">Friendly &amp; Safe Chauffeur</h3>
+            <p class="text-sm text-zinc-400 mt-2.5 leading-relaxed">
+              Courteous, punctual local driver experienced with expressways, hill-country routes, and tourist destinations across Sri Lanka.
+            </p>
+          </div>
+          <div class="mt-5 text-xs font-bold text-gold-400 flex items-center gap-1.5">
+            <span>Safe tour... To the right destination</span> <i class="fa-solid fa-check"></i>
+          </div>
+        </div>
+
+        <!-- Facility 6 -->
+        <div class="p-7 rounded-3xl bg-charcoal-900 border border-zinc-800/90 hover:border-gold-400/60 transition-all group flex flex-col justify-between shadow-lg reveal-item">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-gold-500/15 border border-gold-500/25 text-gold-400 flex items-center justify-center text-xl mb-5 group-hover:bg-gold-400 group-hover:text-charcoal-950 transition-colors">
+              <i class="fa-solid fa-music"></i>
+            </div>
+            <h3 class="font-display font-extrabold text-xl text-white">Infotainment &amp; Phone Charging</h3>
+            <p class="text-sm text-zinc-400 mt-2.5 leading-relaxed">
+              Modern touchscreen audio system, USB charging ports, and smooth hybrid ride quality so you stay connected throughout your journey.
+            </p>
+          </div>
+          <div class="mt-5 text-xs font-bold text-gold-400 flex items-center gap-1.5">
+            <span>Comfort &amp; convenience</span> <i class="fa-solid fa-check"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- WHAT WE OFFER: Our 6 Core Cab & Tour Services                         -->
+  <!-- ===================================================================== -->
+  <section id="services" class="py-16 sm:py-24 bg-gradient-to-b from-charcoal-900/70 to-charcoal-950 border-t border-zinc-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal-item">
+        <span class="text-gold-400 font-bold text-xs uppercase tracking-[0.2em]">WHAT WE OFFER</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white mt-2.5 tracking-tight">
+          Our 6 Core Cab &amp; Tour Services
+        </h2>
+        <p class="text-sm sm:text-base text-zinc-400 mt-3">
+          Select any service below to calculate your road distance fare and book directly via WhatsApp.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Service 1: Airport Pickup & Drop -->
+        <div class="p-7 rounded-3xl bg-charcoal-900 border border-zinc-800/90 hover:border-gold-400/60 transition-all group flex flex-col justify-between shadow-lg reveal-item">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-gold-500/15 border border-gold-500/25 text-gold-400 flex items-center justify-center text-xl mb-5 group-hover:bg-gold-400 group-hover:text-charcoal-950 transition-colors">
+              <i class="fa-solid fa-plane-departure"></i>
+            </div>
+            <h3 class="font-display font-extrabold text-xl text-white">Airport Pickup & Drop</h3>
+            <p class="text-sm text-zinc-400 mt-2.5 leading-relaxed">
+              24/7 expressway transfers to and from Bandaranaike International Airport (BIA Katunayake) & Mattala Airport.
+            </p>
+          </div>
+          <button onclick="applyQuickRoute('Colombo Fort', 'BIA Katunayake Airport', 'airport')" class="mt-6 text-xs font-bold text-gold-400 hover:text-gold-300 inline-flex items-center gap-1.5">
+            <span>Book Airport Transfer</span> <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+
+        <!-- Service 2: City Tours -->
+        <div class="p-7 rounded-3xl bg-charcoal-900 border border-zinc-800/90 hover:border-gold-400/60 transition-all group flex flex-col justify-between shadow-lg reveal-item">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-gold-500/15 border border-gold-500/25 text-gold-400 flex items-center justify-center text-xl mb-5 group-hover:bg-gold-400 group-hover:text-charcoal-950 transition-colors">
+              <i class="fa-solid fa-city"></i>
+            </div>
+            <h3 class="font-display font-extrabold text-xl text-white">City Tours</h3>
+            <p class="text-sm text-zinc-400 mt-2.5 leading-relaxed">
+              Explore Colombo landmarks, Lotus Tower, Galle Face Green, shopping malls, and cultural sights in A/C comfort.
+            </p>
+          </div>
+          <button onclick="applyQuickRoute('Colombo Fort', 'Battaramulla', 'city')" class="mt-6 text-xs font-bold text-gold-400 hover:text-gold-300 inline-flex items-center gap-1.5">
+            <span>Plan a City Tour</span> <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+
+        <!-- Service 3: Long Distance Tours -->
+        <div class="p-7 rounded-3xl bg-charcoal-900 border border-zinc-800/90 hover:border-gold-400/60 transition-all group flex flex-col justify-between shadow-lg reveal-item">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-gold-500/15 border border-gold-500/25 text-gold-400 flex items-center justify-center text-xl mb-5 group-hover:bg-gold-400 group-hover:text-charcoal-950 transition-colors">
+              <i class="fa-solid fa-route"></i>
+            </div>
+            <h3 class="font-display font-extrabold text-xl text-white">Long Distance Tours</h3>
+            <p class="text-sm text-zinc-400 mt-2.5 leading-relaxed">
+              Multi-day & outstation journeys across Ella, Nuwara Eliya, Yala, Trincomalee, Anuradhapura, and Jaffna.
+            </p>
+          </div>
+          <button onclick="applyQuickRoute('Colombo Fort', 'Ella', 'longdistance')" class="mt-6 text-xs font-bold text-gold-400 hover:text-gold-300 inline-flex items-center gap-1.5">
+            <span>Estimate Outstation Tour</span> <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+
+        <!-- Service 4: Short Distance Hires -->
+        <div class="p-7 rounded-3xl bg-charcoal-900 border border-zinc-800/90 hover:border-gold-400/60 transition-all group flex flex-col justify-between shadow-lg reveal-item">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-gold-500/15 border border-gold-500/25 text-gold-400 flex items-center justify-center text-xl mb-5 group-hover:bg-gold-400 group-hover:text-charcoal-950 transition-colors">
+              <i class="fa-solid fa-location-dot"></i>
+            </div>
+            <h3 class="font-display font-extrabold text-xl text-white">Short Distance Hires</h3>
+            <p class="text-sm text-zinc-400 mt-2.5 leading-relaxed">
+              Fast, reliable local hires across Colombo suburbs, Maharagama, Nugegoda, Dehiwala, Homagama, Moratuwa, and Panadura.
+            </p>
+          </div>
+          <button onclick="applyQuickRoute('Nugegoda', 'Maharagama', 'short')" class="mt-6 text-xs font-bold text-gold-400 hover:text-gold-300 inline-flex items-center gap-1.5">
+            <span>Book Local Hire</span> <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+
+        <!-- Service 5: One Day Tours -->
+        <div class="p-7 rounded-3xl bg-charcoal-900 border border-zinc-800/90 hover:border-gold-400/60 transition-all group flex flex-col justify-between shadow-lg reveal-item">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-gold-500/15 border border-gold-500/25 text-gold-400 flex items-center justify-center text-xl mb-5 group-hover:bg-gold-400 group-hover:text-charcoal-950 transition-colors">
+              <i class="fa-solid fa-sun"></i>
+            </div>
+            <h3 class="font-display font-extrabold text-xl text-white">One Day Tours</h3>
+            <p class="text-sm text-zinc-400 mt-2.5 leading-relaxed">
+              Same-day return excursions to Sigiriya Rock Fortress, Kandy Sacred Tooth Temple, Galle Dutch Fort, or Bentota.
+            </p>
+          </div>
+          <button onclick="applyQuickRoute('Colombo Fort', 'Sigiriya', 'oneday')" class="mt-6 text-xs font-bold text-gold-400 hover:text-gold-300 inline-flex items-center gap-1.5">
+            <span>Check One Day Tours</span> <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+
+        <!-- Service 6: Family Tours -->
+        <div class="p-7 rounded-3xl bg-charcoal-900 border border-zinc-800/90 hover:border-gold-400/60 transition-all group flex flex-col justify-between shadow-lg reveal-item">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-gold-500/15 border border-gold-500/25 text-gold-400 flex items-center justify-center text-xl mb-5 group-hover:bg-gold-400 group-hover:text-charcoal-950 transition-colors">
+              <i class="fa-solid fa-people-roof"></i>
+            </div>
+            <h3 class="font-display font-extrabold text-xl text-white">Family Tours</h3>
+            <p class="text-sm text-zinc-400 mt-2.5 leading-relaxed">
+              Safe, unhurried family outings with flexible stops, courteous service, and clean A/C comfort for kids and elders.
+            </p>
+          </div>
+          <button onclick="applyQuickRoute('Colombo Fort', 'Nuwara Eliya', 'family')" class="mt-6 text-xs font-bold text-gold-400 hover:text-gold-300 inline-flex items-center gap-1.5">
+            <span>Plan Family Trip</span> <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Tour & Transfer Packages Grid -->
+  <section id="packages" class="py-16 sm:py-20 border-t border-zinc-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4 reveal-item">
+        <div>
+          <span class="text-gold-400 font-semibold text-xs uppercase tracking-widest">Curated Journeys</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white mt-1">Popular Transfers &amp; Day Tours</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-zinc-400 max-w-md">
+          Tap <strong class="text-gold-400">"Book Now"</strong> on any package to load your trip details and reserve with Custom Tours.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Package 1 -->
+        <div class="bg-charcoal-900 border border-zinc-800 hover:border-gold-400/50 rounded-3xl p-6 flex flex-col justify-between transition-all group reveal-item">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-[11px] font-semibold">24/7 Transfer</span>
+              <i class="fa-solid fa-plane-arrival text-gold-400 text-lg"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white">Colombo → BIA Katunayake Airport</h3>
+            <p class="text-xs text-zinc-400 mt-2 leading-relaxed">
+              Direct expressway drop-off or arrival pickup at Katunayake Airport in our A/C Suzuki Wagon R.
+            </p>
+            <ul class="mt-4 space-y-1.5 text-xs text-zinc-300">
+              <li><i class="fa-solid fa-check text-gold-400 mr-2"></i>24/7 On-time pickup</li>
+              <li><i class="fa-solid fa-check text-gold-400 mr-2"></i>Up to 4 passengers + luggage</li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-4 border-t border-zinc-800 flex items-center justify-between">
+            <div>
+              <span class="text-[10px] uppercase text-zinc-500 block">Starting From</span>
+              <span class="font-display font-extrabold text-base text-gold-400">LKR 4,100</span>
+            </div>
+            <button onclick="selectPackage('BIA Airport Transfer', 'Colombo Fort', 'BIA Katunayake Airport', 'LKR 4,100 – 4,600', 'airport')" class="px-4 py-2.5 rounded-xl bg-charcoal-800 hover:bg-gradient-to-r hover:from-gold-400 hover:to-amber-500 hover:text-charcoal-950 text-white text-xs font-bold transition-all">
+              Book Now
+            </button>
+          </div>
+        </div>
+
+        <!-- Package 2 -->
+        <div class="bg-charcoal-900 border border-zinc-800 hover:border-gold-400/50 rounded-3xl p-6 flex flex-col justify-between transition-all group reveal-item">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded-full bg-gold-500/10 text-gold-400 text-[11px] font-semibold">Full Day</span>
+              <i class="fa-solid fa-monument text-gold-400 text-lg"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white">Sigiriya & Dambulla One Day Tour</h3>
+            <p class="text-xs text-zinc-400 mt-2 leading-relaxed">
+              Full-day cultural excursion to Lion Rock Fortress, Dambulla Cave Temple & local spice gardens.
+            </p>
+            <ul class="mt-4 space-y-1.5 text-xs text-zinc-300">
+              <li><i class="fa-solid fa-check text-gold-400 mr-2"></i>Round-trip A/C Wagon R</li>
+              <li><i class="fa-solid fa-check text-gold-400 mr-2"></i>Flexible sightseeing stops</li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-4 border-t border-zinc-800 flex items-center justify-between">
+            <div>
+              <span class="text-[10px] uppercase text-zinc-500 block">Starting From</span>
+              <span class="font-display font-extrabold text-base text-gold-400">LKR 24,000</span>
+            </div>
+            <button onclick="selectPackage('Sigiriya & Dambulla One Day Tour', 'Colombo Fort', 'Sigiriya', 'LKR 24,000 – 28,000', 'oneday')" class="px-4 py-2.5 rounded-xl bg-charcoal-800 hover:bg-gradient-to-r hover:from-gold-400 hover:to-amber-500 hover:text-charcoal-950 text-white text-xs font-bold transition-all">
+              Book Now
+            </button>
+          </div>
+        </div>
+
+        <!-- Package 3 -->
+        <div class="bg-charcoal-900 border border-zinc-800 hover:border-gold-400/50 rounded-3xl p-6 flex flex-col justify-between transition-all group reveal-item">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-[11px] font-semibold">Full Day</span>
+              <i class="fa-solid fa-umbrella-beach text-gold-400 text-lg"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white">Galle & Southern Coast Day Trip</h3>
+            <p class="text-xs text-zinc-400 mt-2 leading-relaxed">
+              Swift Southern Expressway ride to Galle Dutch Fort, Unawatuna Beach & Madu River boat safari.
+            </p>
+            <ul class="mt-4 space-y-1.5 text-xs text-zinc-300">
+              <li><i class="fa-solid fa-check text-gold-400 mr-2"></i>Ideal for families & couples</li>
+              <li><i class="fa-solid fa-check text-gold-400 mr-2"></i>Clean, comfortable A/C ride</li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-4 border-t border-zinc-800 flex items-center justify-between">
+            <div>
+              <span class="text-[10px] uppercase text-zinc-500 block">Starting From</span>
+              <span class="font-display font-extrabold text-base text-gold-400">LKR 18,500</span>
+            </div>
+            <button onclick="selectPackage('Galle & Southern Coast Day Trip', 'Colombo Fort', 'Galle', 'LKR 18,500 – 22,000', 'oneday')" class="px-4 py-2.5 rounded-xl bg-charcoal-800 hover:bg-gradient-to-r hover:from-gold-400 hover:to-amber-500 hover:text-charcoal-950 text-white text-xs font-bold transition-all">
+              Book Now
+            </button>
+          </div>
+        </div>
+
+        <!-- Package 4 -->
+        <div class="bg-charcoal-900 border border-zinc-800 hover:border-gold-400/50 rounded-3xl p-6 flex flex-col justify-between transition-all group reveal-item">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-400 text-[11px] font-semibold">Full Day</span>
+              <i class="fa-solid fa-mountain-sun text-gold-400 text-lg"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white">Kandy Cultural Day Tour</h3>
+            <p class="text-xs text-zinc-400 mt-2 leading-relaxed">
+              Visit the Temple of the Sacred Tooth Relic, Peradeniya Botanical Gardens & Pinnawala.
+            </p>
+            <ul class="mt-4 space-y-1.5 text-xs text-zinc-300">
+              <li><i class="fa-solid fa-check text-gold-400 mr-2"></i>Experienced hill-route driver</li>
+              <li><i class="fa-solid fa-check text-gold-400 mr-2"></i>Door-to-door pickup</li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-4 border-t border-zinc-800 flex items-center justify-between">
+            <div>
+              <span class="text-[10px] uppercase text-zinc-500 block">Starting From</span>
+              <span class="font-display font-extrabold text-base text-gold-400">LKR 19,500</span>
+            </div>
+            <button onclick="selectPackage('Kandy Cultural Day Tour', 'Colombo Fort', 'Kandy', 'LKR 19,500 – 23,500', 'oneday')" class="px-4 py-2.5 rounded-xl bg-charcoal-800 hover:bg-gradient-to-r hover:from-gold-400 hover:to-amber-500 hover:text-charcoal-950 text-white text-xs font-bold transition-all">
+              Book Now
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PROFESSIONAL FOOTER WITH OFFICIAL FACEBOOK PAGE & DIRECT CONTACTS     -->
+  <!-- ===================================================================== -->
+  <footer id="contact" class="site-footer bg-charcoal-900 border-t border-gold-500/30 pt-14 pb-8 overflow-hidden">
+    <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-gold-400 via-amber-500 to-emerald-400"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- 4-Column Footer Grid -->
+      <div class="footer-grid pb-10 border-b border-zinc-800">
+        <!-- Col 1: Brand & Facebook Link -->
+        <div class="space-y-4 min-w-0">
+          <a href="#" class="inline-flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-gold-300 via-gold-400 to-emerald-400 flex items-center justify-center text-charcoal-950 font-extrabold text-lg shadow-md shrink-0">
+              <i class="fa-solid fa-compass"></i>
+            </div>
+            <div>
+              <span class="font-display font-extrabold text-xl text-white">Custom <span class="text-gold-400">Tours</span></span>
+              <span class="block text-xs text-zinc-400">Safe tour... To the right destination</span>
+            </div>
+          </a>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            Reliable, clean, and comfortable A/C Suzuki Custom Wagon R transport for airport transfers, city rides, and island-wide tours across Sri Lanka.
+          </p>
+          <div class="pt-1">
+            <a href="https://web.facebook.com/profile.php?id=61587621750852" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-bold shadow-md shadow-blue-600/20 transition-all">
+              <i class="fa-brands fa-facebook"></i>
+              <span>Facebook Page</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Col 2: Navigation Links -->
+        <div class="min-w-0">
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-gold-400 mb-4">Navigation</h4>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-zinc-400">
+            <li><a href="#booking" class="hover:text-gold-400 transition-colors">Fare &amp; Booking</a></li>
+            <li><a href="#wagon-r-facilities" class="hover:text-gold-400 transition-colors">Wagon R Facilities</a></li>
+            <li><a href="#services" class="hover:text-gold-400 transition-colors">Services</a></li>
+            <li><a href="#packages" class="hover:text-gold-400 transition-colors">Tour Packages</a></li>
+            <li><a href="#contact" class="hover:text-gold-400 transition-colors">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Core Services -->
+        <div class="min-w-0">
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-gold-400 mb-4">Core Services</h4>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-zinc-400">
+            <li><button type="button" onclick="applyQuickRoute('Colombo Fort', 'BIA Katunayake Airport', 'airport')" class="hover:text-gold-400 transition-colors text-left">Airport Pickup &amp; Drop</button></li>
+            <li><button type="button" onclick="applyQuickRoute('Colombo Fort', 'Battaramulla', 'city')" class="hover:text-gold-400 transition-colors text-left">City Tours</button></li>
+            <li><button type="button" onclick="applyQuickRoute('Colombo Fort', 'Ella', 'longdistance')" class="hover:text-gold-400 transition-colors text-left">Long Distance Tours</button></li>
+            <li><button type="button" onclick="applyQuickRoute('Nugegoda', 'Maharagama', 'short')" class="hover:text-gold-400 transition-colors text-left">Short Distance Hires</button></li>
+            <li><button type="button" onclick="applyQuickRoute('Colombo Fort', 'Sigiriya', 'oneday')" class="hover:text-gold-400 transition-colors text-left">One Day Tours</button></li>
+            <li><button type="button" onclick="applyQuickRoute('Colombo Fort', 'Nuwara Eliya', 'family')" class="hover:text-gold-400 transition-colors text-left">Family Tours</button></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Direct Contact & Facebook -->
+        <div class="min-w-0">
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-gold-400 mb-4">Direct Contact</h4>
+          <ul class="space-y-3 text-xs sm:text-sm text-zinc-300">
+            <li class="flex items-start gap-3">
+              <i class="fa-solid fa-phone-volume text-gold-400 mt-1 shrink-0"></i>
+              <div class="space-y-0.5">
+                <a href="tel:+94718713078" class="font-bold text-white hover:text-gold-400 transition-colors block">071 871 3078</a>
+                <a href="https://wa.me/94718713078" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:text-emerald-300 text-xs font-semibold inline-flex items-center gap-1 transition-colors">
+                  <i class="fa-brands fa-whatsapp"></i> <span>Chat on WhatsApp</span>
+                </a>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <i class="fa-solid fa-envelope text-gold-400 mt-1 shrink-0"></i>
+              <a href="mailto:sandunisa64@gmail.com" class="hover:text-gold-400 transition-colors break-all">sandunisa64@gmail.com</a>
+            </li>
+            <li class="flex items-start gap-3">
+              <i class="fa-solid fa-location-dot text-emerald-400 mt-1 shrink-0"></i>
+              <span class="text-zinc-400">Colombo &amp; Islandwide, Sri Lanka</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <i class="fa-brands fa-facebook text-blue-400 mt-1 shrink-0"></i>
+              <a href="https://web.facebook.com/profile.php?id=61587621750852" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:text-blue-300 font-semibold transition-colors">Official Facebook Page</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright Bar -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-400">
+        <p>© 2026 <strong class="text-zinc-200">Custom Tours</strong>. All rights reserved.</p>
+        <a href="https://web.facebook.com/profile.php?id=61587621750852" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:text-blue-300 font-semibold inline-flex items-center gap-1.5 transition-colors">
+          <i class="fa-brands fa-facebook"></i>
+          <span>Custom Tours Official Facebook</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODALS: WhatsApp Preview Modal & Saved Bookings Modal                 -->
+  <!-- ===================================================================== -->
+  <!-- WhatsApp Message Preview Modal -->
+  <div id="whatsappPreviewModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-charcoal-900 border border-gold-500/40 rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-lg">
+            <i class="fa-brands fa-whatsapp"></i>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-base text-white">Send Booking via WhatsApp</h3>
+            <p class="text-[11px] text-zinc-400">Direct to Custom Tours (+94 71 871 3078)</p>
+          </div>
+        </div>
+        <button onclick="closeWhatsAppPreviewModal()" class="text-zinc-400 hover:text-white p-1.5">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-zinc-400 mb-1.5">Your Name (Optional)</label>
+        <input id="customerNameInput" type="text" placeholder="Enter your name" oninput="refreshWhatsAppMessagePreview()"
+          class="w-full px-3.5 py-2 bg-charcoal-950 border border-zinc-700 focus:border-gold-400 rounded-xl text-sm text-white outline-none" />
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-zinc-400 mb-1.5">Auto-Formatted WhatsApp Message:</label>
+        <pre id="waPreviewBox" class="p-3.5 rounded-2xl bg-charcoal-950 border border-zinc-800 text-xs text-zinc-200 whitespace-pre-wrap font-sans leading-relaxed"></pre>
+      </div>
+
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button type="button" onclick="closeWhatsAppPreviewModal()" class="px-4 py-2.5 rounded-xl bg-charcoal-800 hover:bg-charcoal-700 text-xs font-semibold text-zinc-300">
+          Cancel
+        </button>
+        <button type="button" onclick="launchWhatsAppNow()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-400 to-emerald-500 hover:from-emerald-300 hover:to-emerald-400 text-charcoal-950 font-extrabold text-xs sm:text-sm flex items-center gap-2 shadow-lg shadow-emerald-500/20">
+          <i class="fa-brands fa-whatsapp text-base"></i>
+          <span>Open WhatsApp & Send</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Saved Bookings Modal -->
+  <div id="historyModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-charcoal-900 border border-zinc-800 rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+        <h3 class="font-display font-bold text-lg text-white">Saved Bookings</h3>
+        <button onclick="closeHistoryModal()" class="text-zinc-400 hover:text-white p-1.5">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <div id="bookingHistoryList" class="space-y-3 max-h-80 overflow-y-auto pr-1"></div>
+      <div class="flex items-center justify-between pt-2 border-t border-zinc-800">
+        <button onclick="clearBookingHistory()" class="text-xs text-rose-400 hover:text-rose-300 font-semibold">Clear All</button>
+        <button onclick="closeHistoryModal()" class="px-4 py-2 rounded-xl bg-charcoal-800 text-xs font-bold text-white">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT LOGIC                                                      -->
+  <!-- ===================================================================== -->
+  <script>
+    // DEDICATED VEHICLE CONFIGURATION (Suzuki Custom Wagon R)
+    const WAGON_R = {
+      name: 'Suzuki Custom Wagon R',
+      subtitle: 'Black Edition • Full Climate A/C',
+      ratePerKm: 115,
+      baseFare: 350,
+      maxPassengers: '1–4 Pax'
+    };
+
+    const SERVICE_LABELS = {
+      airport: 'Airport Pickup / Drop',
+      short: 'Short Distance Hire',
+      city: 'City Tour',
+      oneday: 'One Day Tour',
+      longdistance: 'Long Distance Tour',
+      family: 'Family Tour'
+    };
+
+    // SRI LANKAN TOWN COORDINATES (For instant offline/fallback road distance calculation)
+    const SL_COORDS = {
+      'colombo fort': [6.9344, 79.8428],
+      'colombo': [6.9271, 79.8612],
+      'bia katunayake airport': [7.1802, 79.8841],
+      'katunayake': [7.1802, 79.8841],
+      'airport': [7.1802, 79.8841],
+      'mattala airport (hri)': [6.2845, 81.1241],
+      'maharagama': [6.8480, 79.9265],
+      'nugegoda': [6.8649, 79.8997],
+      'dehiwala': [6.8511, 79.8659],
+      'mount lavinia': [6.8301, 79.8801],
+      'panadura': [6.7132, 79.9026],
+      'kalutara': [6.5854, 79.9607],
+      'moratuwa': [6.7730, 79.8816],
+      'homagama': [6.8440, 80.0024],
+      'kottawa': [6.8407, 79.9654],
+      'battaramulla': [6.8984, 79.9223],
+      'negombo': [7.2008, 79.8737],
+      'sigiriya': [7.9570, 80.7603],
+      'dambulla': [7.8742, 80.6511],
+      'kandy': [7.2906, 80.6337],
+      'galle': [6.0535, 80.2210],
+      'unawatuna': [6.0174, 80.2489],
+      'bentota': [6.4212, 79.9958],
+      'hikkaduwa': [6.1395, 80.1063],
+      'mirissa': [5.9483, 80.4716],
+      'matara': [5.9549, 80.5550],
+      'ella': [6.8667, 81.0466],
+      'nuwara eliya': [6.9497, 80.7891],
+      'anuradhapura': [8.3114, 80.4037],
+      'polonnaruwa': [7.9403, 81.0188],
+      'trincomalee': [8.5874, 81.2152],
+      'yala': [6.3698, 81.5046],
+      'jaffna': [9.6615, 80.0255]
+    };
+
+    // EXACT POPULAR SRI LANKAN ROAD DISTANCES (km)
+    const ROUTE_DISTANCES = {
+      'colombo fort|bia katunayake airport': 34,
+      'colombo|bia katunayake airport': 34,
+      'colombo fort|battaramulla': 11,
+      'colombo fort|maharagama': 15,
+      'colombo fort|nugegoda': 11,
+      'colombo fort|dehiwala': 11,
+      'colombo fort|panadura': 27,
+      'colombo fort|homagama': 24,
+      'nugegoda|maharagama': 5,
+      'colombo fort|sigiriya': 172,
+      'colombo|sigiriya': 172,
+      'colombo fort|kandy': 116,
+      'colombo|kandy': 116,
+      'colombo fort|galle': 126,
+      'colombo|galle': 126,
+      'colombo fort|ella': 205,
+      'colombo|ella': 205,
+      'colombo fort|nuwara eliya': 168,
+      'colombo|nuwara eliya': 168
+    };
+
+    // STATE
+    let selectedService = 'airport';
+    let currentOneWayKm = 34;
+    let currentDurationMins = 42;
+    let customPackageOverride = null;
+    let currentFareRangeText = 'LKR 4,100 – 4,600';
+    let routeDebounceTimer = null;
+    const geocodeCache = {};
+
+    // INITIALIZATION
+    window.addEventListener('DOMContentLoaded', () => {
+      const dateInput = document.getElementById('pickupDate');
+      if (dateInput) {
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.value = today;
+        dateInput.min = today;
+      }
+
+      initScrollReveal();
+      triggerAutoRouteDistance();
+      updateRideCountBadge();
+    });
+
+    // SMOOTH SCROLL-REVEAL OBSERVER
+    function initScrollReveal() {
+      const items = document.querySelectorAll('.reveal-item');
+      if (!items.length) return;
+
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced || !('IntersectionObserver' in window)) {
+        items.forEach(el => el.classList.add('is-visible'));
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries, obs) => {
+        const visibleEntries = entries
+          .filter(entry => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+
+        visibleEntries.forEach((entry, idx) => {
+          setTimeout(() => {
+            entry.target.classList.add('is-visible');
+          }, idx * 80);
+          obs.unobserve(entry.target);
+        });
+      }, {
+        threshold: 0.12,
+        rootMargin: '0px 0px -40px 0px'
+      });
+
+      items.forEach(el => observer.observe(el));
+
+      // Reveal anything already within the initial viewport immediately
+      requestAnimationFrame(() => {
+        items.forEach(el => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.92) {
+            el.classList.add('is-visible');
+            observer.unobserve(el);
+          }
+        });
+      });
+    }
+
+    // SET SERVICE TYPE
+    function setServiceType(serviceKey) {
+      selectedService = serviceKey;
+      customPackageOverride = null;
+
+      document.querySelectorAll('.service-tab').forEach(btn => {
+        if (btn.dataset.service === serviceKey) {
+          btn.classList.add('bg-gradient-to-r', 'from-gold-400', 'to-amber-400', 'text-charcoal-950', 'font-bold', 'shadow-md');
+          btn.classList.remove('bg-charcoal-950', 'border', 'border-zinc-800', 'text-zinc-300');
+        } else {
+          btn.classList.remove('bg-gradient-to-r', 'from-gold-400', 'to-amber-400', 'text-charcoal-950', 'font-bold', 'shadow-md');
+          btn.classList.add('bg-charcoal-950', 'border', 'border-zinc-800', 'text-zinc-300');
+        }
+      });
+
+      const isRoundTrip = ['oneday', 'longdistance', 'family', 'city'].includes(serviceKey);
+      document.getElementById('tripModeBadge').textContent = isRoundTrip ? 'Round-Trip Tour' : 'One-Way Transfer';
+
+      if (serviceKey === 'airport' && !document.getElementById('dropoffInput').value.toLowerCase().includes('airport')) {
+        document.getElementById('dropoffInput').value = 'BIA Katunayake Airport';
+        triggerAutoRouteDistance();
+        return;
+      }
+
+      updateFareDisplay();
+    }
+
+    // SWAP PICKUP & DROP-OFF
+    function swapLocations() {
+      const pickupEl = document.getElementById('pickupInput');
+      const dropoffEl = document.getElementById('dropoffInput');
+      const temp = pickupEl.value;
+      pickupEl.value = dropoffEl.value;
+      dropoffEl.value = temp;
+      customPackageOverride = null;
+      triggerAutoRouteDistance();
+    }
+
+    function clearLocationField(id) {
+      const el = document.getElementById(id);
+      el.value = '';
+      el.focus();
+    }
+
+    // APPLY QUICK ROUTE PRESET
+    function applyQuickRoute(pickup, dropoff, serviceKey) {
+      document.getElementById('pickupInput').value = pickup;
+      document.getElementById('dropoffInput').value = dropoff;
+      customPackageOverride = null;
+      setServiceType(serviceKey);
+      triggerAutoRouteDistance();
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+      showToast(`Route set: ${pickup} → ${dropoff}`, 'info');
+    }
+
+    // SELECT TOUR / TRANSFER PACKAGE
+    function selectPackage(title, pickup, dropoff, fareRange, serviceKey) {
+      document.getElementById('pickupInput').value = pickup;
+      document.getElementById('dropoffInput').value = dropoff;
+      setServiceType(serviceKey);
+      triggerAutoRouteDistance(true);
+
+      customPackageOverride = { title, fareRange };
+      currentFareRangeText = fareRange;
+
+      document.getElementById('summaryRouteText').textContent = title;
+      document.getElementById('summaryDistanceText').textContent = 'Tour Package';
+      document.getElementById('estimatedFareDisplay').textContent = fareRange;
+      document.getElementById('fareBreakdownText').textContent = 'Suzuki Custom Wagon R • Tour Package';
+
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+      showToast(`Selected package: ${title}`, 'success');
+    }
+
+    // HANDLE LOCATION TYPING WITH DEBOUNCE
+    function handleLocationInput() {
+      customPackageOverride = null;
+      updateGoogleMapsLink();
+      clearTimeout(routeDebounceTimer);
+      routeDebounceTimer = setTimeout(() => {
+        triggerAutoRouteDistance();
+      }, 650);
+    }
+
+    // UPDATE GOOGLE MAPS DIRECTIONS URL
+    function updateGoogleMapsLink() {
+      const pickup = document.getElementById('pickupInput').value.trim() || 'Colombo Fort';
+      const dropoff = document.getElementById('dropoffInput').value.trim() || 'BIA Katunayake Airport';
+      const link = document.getElementById('googleMapsRouteLink');
+      if (link) {
+        const origin = encodeURIComponent(`${pickup}, Sri Lanka`);
+        const destination = encodeURIComponent(`${dropoff}, Sri Lanka`);
+        link.href = `https://www.google.com/maps/dir/?api=1&origin=${origin}&destination=${destination}&travelmode=driving`;
+      }
+    }
+
+    // HAVERSINE ROAD FACTOR FALLBACK (km)
+    function computeFallbackRoadKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      const straightKm = R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      return Math.max(3, Math.round(straightKm * 1.28));
+    }
+
+    // GEOCODE SRI LANKAN PLACE VIA NOMINATIM (WITH LOCAL CACHE & DICTIONARY)
+    async function resolveSriLankaCoords(placeName) {
+      const key = placeName.toLowerCase().trim();
+      if (SL_COORDS[key]) return SL_COORDS[key];
+      if (geocodeCache[key]) return geocodeCache[key];
+
+      const url = `https://nominatim.openstreetmap.org/search?format=json&countrycodes=lk&limit=1&q=${encodeURIComponent(placeName + ', Sri Lanka')}`;
+      const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
+      if (!res.ok) throw new Error('Geocoding failed');
+      const data = await res.json();
+      if (data && data.length > 0) {
+        const coords = [parseFloat(data[0].lat), parseFloat(data[0].lon)];
+        geocodeCache[key] = coords;
+        return coords;
+      }
+      return null;
+    }
+
+    // AUTOMATICALLY CALCULATE ROAD DISTANCE & DURATION BETWEEN PICKUP & DROP-OFF
+    async function triggerAutoRouteDistance(skipFareOverride = false) {
+      const pickup = document.getElementById('pickupInput').value.trim();
+      const dropoff = document.getElementById('dropoffInput').value.trim();
+      const statusEl = document.getElementById('routeCalcStatus');
+
+      updateGoogleMapsLink();
+
+      if (!pickup || !dropoff) return;
+
+      const k1 = `${pickup.toLowerCase()}|${dropoff.toLowerCase()}`;
+      const k2 = `${dropoff.toLowerCase()}|${pickup.toLowerCase()}`;
+
+      // 1. Instant match for popular Sri Lankan routes
+      if (ROUTE_DISTANCES[k1] || ROUTE_DISTANCES[k2]) {
+        currentOneWayKm = ROUTE_DISTANCES[k1] || ROUTE_DISTANCES[k2];
+        currentDurationMins = Math.max(12, Math.round(currentOneWayKm * 1.25));
+        statusEl.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400"></i><span class="text-emerald-400">Auto-calculated via road route</span>`;
+        if (!skipFareOverride) updateFareDisplay();
+        return;
+      }
+
+      // 2. Live Routing API (Nominatim + OSRM Driving Distance) for any typed Sri Lankan location
+      statusEl.innerHTML = `<i class="fa-solid fa-spinner fa-spin text-gold-400"></i><span class="text-gold-300">Calculating road distance...</span>`;
+
+      try {
+        const [startCoords, endCoords] = await Promise.all([
+          resolveSriLankaCoords(pickup),
+          resolveSriLankaCoords(dropoff)
+        ]);
+
+        if (startCoords && endCoords) {
+          const osrmUrl = `https://router.project-osrm.org/route/v1/driving/${startCoords[1]},${startCoords[0]};${endCoords[1]},${endCoords[0]}?overview=false`;
+          const routeRes = await fetch(osrmUrl);
+          if (routeRes.ok) {
+            const routeData = await routeRes.json();
+            if (routeData.routes && routeData.routes.length > 0) {
+              currentOneWayKm = Math.max(2, Math.round(routeData.routes[0].distance / 1000));
+              currentDurationMins = Math.max(8, Math.round(routeData.routes[0].duration / 60));
+              statusEl.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400"></i><span class="text-emerald-400">Live road distance detected</span>`;
+              if (!skipFareOverride) updateFareDisplay();
+              return;
+            }
+          }
+
+          currentOneWayKm = computeFallbackRoadKm(startCoords[0], startCoords[1], endCoords[0], endCoords[1]);
+          currentDurationMins = Math.max(10, Math.round(currentOneWayKm * 1.3));
+          statusEl.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400"></i><span class="text-emerald-400">Estimated road distance</span>`;
+          if (!skipFareOverride) updateFareDisplay();
+          return;
+        }
+      } catch (err) {
+        // Silent graceful fallback
+      }
+
+      currentOneWayKm = 25;
+      currentDurationMins = 35;
+      statusEl.innerHTML = `<i class="fa-solid fa-location-crosshairs text-gold-400"></i><span class="text-zinc-300">Approx. route estimate (confirm on map)</span>`;
+      if (!skipFareOverride) updateFareDisplay();
+    }
+
+    // FORMAT DURATION TEXT
+    function formatDuration(mins) {
+      if (mins < 60) return `~${mins} mins`;
+      const hrs = Math.floor(mins / 60);
+      const rem = mins % 60;
+      return rem > 0 ? `~${hrs} hr ${rem} mins` : `~${hrs} hrs`;
+    }
+
+    // UPDATE LIVE FARE & ROUTE SUMMARY UI
+    function updateFareDisplay() {
+      if (customPackageOverride) return;
+
+      const pickup = document.getElementById('pickupInput').value.trim() || 'Colombo Fort';
+      const dropoff = document.getElementById('dropoffInput').value.trim() || 'BIA Katunayake Airport';
+
+      const isRoundTripService = ['oneday', 'longdistance', 'family', 'city'].includes(selectedService);
+      const effectiveKm = isRoundTripService ? currentOneWayKm * 2 : currentOneWayKm;
+
+      document.getElementById('autoDistanceBadge').textContent = `${effectiveKm} km${isRoundTripService ? ' (Return)' : ''}`;
+      document.getElementById('autoDurationBadge').textContent = formatDuration(currentDurationMins) + (isRoundTripService ? ' each way' : '');
+
+      const baseEstimate = WAGON_R.baseFare + (effectiveKm * WAGON_R.ratePerKm);
+      const low = Math.round((baseEstimate * 0.95) / 100) * 100;
+      const high = Math.round((baseEstimate * 1.08) / 100) * 100;
+
+      currentFareRangeText = `LKR ${low.toLocaleString()} – ${high.toLocaleString()}`;
+
+      document.getElementById('summaryRouteText').textContent = `${pickup} → ${dropoff}`;
+      document.getElementById('summaryDistanceText').textContent = `${effectiveKm} km (${isRoundTripService ? 'Round-Trip' : 'One-Way'})`;
+      document.getElementById('estimatedFareDisplay').textContent = currentFareRangeText;
+      document.getElementById('fareBreakdownText').textContent =
+        `${SERVICE_LABELS[selectedService]} • ${WAGON_R.name}`;
+      syncWhatsAppHref();
+    }
+
+    // SYNC LIVE WHATSAPP REDIRECT LINK
+    function syncWhatsAppHref() {
+      const waLink = document.getElementById('waDirectLink');
+      if (waLink) {
+        waLink.href = `https://wa.me/94718713078?text=${encodeURIComponent(buildWhatsAppMessageText())}`;
+      }
+    }
+
+    function recordWhatsAppBooking() {
+      syncWhatsAppHref();
+      saveDemoInquiry(true);
+    }
+
+    // BUILD FORMATTED WHATSAPP MESSAGE
+    function buildWhatsAppMessageText() {
+      const pickup = document.getElementById('pickupInput')?.value.trim() || 'Not specified';
+      const dropoff = document.getElementById('dropoffInput')?.value.trim() || 'Not specified';
+      const date = document.getElementById('pickupDate')?.value || 'Flexible';
+      const pax = document.getElementById('passengerCount')?.value || '3 Passengers';
+      const customerName = (document.getElementById('customerNameInput')?.value || '').trim();
+      const distText = document.getElementById('summaryDistanceText')?.textContent || `${currentOneWayKm} km`;
+
+      return `Hello *Custom Tours*!\n` +
+        `I would like to inquire about a booking:\n\n` +
+        (customerName ? `Name: ${customerName}\n` : '') +
+        `Service: ${SERVICE_LABELS[selectedService]}\n` +
+        `Pickup: ${pickup}\n` +
+        `Destination: ${dropoff}\n` +
+        `Est. Distance: ${distText}\n` +
+        `Date: ${date}\n` +
+        `Passengers: ${pax}\n` +
+        `Vehicle: ${WAGON_R.name} (A/C)\n` +
+        `Est. Fare: ${currentFareRangeText}\n\n` +
+        `Please confirm availability and final details. Thank you!`;
+    }
+    // LOCAL BOOKING INQUIRY STORAGE
+    function saveDemoInquiry(silent = false) {
+      const pickup = document.getElementById('pickupInput').value.trim() || 'Colombo Fort';
+      const dropoff = document.getElementById('dropoffInput').value.trim() || 'BIA Airport';
+      const date = document.getElementById('pickupDate').value;
+
+      const record = {
+        id: 'CT-' + Math.floor(1000 + Math.random() * 9000),
+        service: SERVICE_LABELS[selectedService],
+        pickup,
+        dropoff,
+        date,
+        vehicle: WAGON_R.name,
+        estimate: currentFareRangeText
+      };
+
+      const list = JSON.parse(localStorage.getItem('customtours_bookings') || '[]');
+      list.unshift(record);
+      localStorage.setItem('customtours_bookings', JSON.stringify(list));
+      updateRideCountBadge();
+
+      if (!silent) {
+        showToast(`Saved booking #${record.id}.`, 'success');
+      }
+    }
+
+    function updateRideCountBadge() {
+      const list = JSON.parse(localStorage.getItem('customtours_bookings') || '[]');
+      const badge = document.getElementById('rideCountBadge');
+      if (badge) {
+        if (list.length > 0) {
+          badge.textContent = list.length;
+          badge.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+        }
+      }
+    }
+
+    function openHistoryModal() {
+      const list = JSON.parse(localStorage.getItem('customtours_bookings') || '[]');
+      const container = document.getElementById('bookingHistoryList');
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-10 text-zinc-400">
+            <i class="fa-solid fa-compass text-3xl text-zinc-600 mb-3 block"></i>
+            <p class="text-sm font-medium">No saved bookings yet.</p>
+            <p class="text-xs text-zinc-500 mt-1">Click "Book via WhatsApp" to send a booking request.</p>
+          </div>
+        `;
+      } else {
+        container.innerHTML = list.map(item => `
+          <div class="p-4 rounded-2xl bg-charcoal-950 border border-zinc-800 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-bold text-gold-400">#${item.id} • ${item.service}</span>
+              <span class="text-[11px] text-zinc-400">${item.date}</span>
+            </div>
+            <div class="text-sm font-bold text-white">${item.pickup} → ${item.dropoff}</div>
+            <div class="flex items-center justify-between text-xs text-zinc-300 pt-1">
+              <span>${item.vehicle}</span>
+              <span class="font-display font-bold text-emerald-400">${item.estimate}</span>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const modal = document.getElementById('historyModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeHistoryModal() {
+      const modal = document.getElementById('historyModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function clearBookingHistory() {
+      localStorage.removeItem('customtours_bookings');
+      updateRideCountBadge();
+      openHistoryModal();
+      showToast('Saved bookings cleared.', 'info');
+    }
+
+    function closeWhatsAppPreviewModal() {
+      const modal = document.getElementById('whatsappPreviewModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function refreshWhatsAppMessagePreview() {
+      document.getElementById('waPreviewBox').textContent = buildWhatsAppMessageText();
+    }
+
+    function launchWhatsAppNow() {
+      const text = buildWhatsAppMessageText();
+      const url = `https://wa.me/94718713078?text=${encodeURIComponent(text)}`;
+      saveDemoInquiry(true);
+      window.open(url, '_blank', 'noopener,noreferrer');
+      closeWhatsAppPreviewModal();
+      showToast('Opening WhatsApp to +94 71 871 3078...', 'success');
+    }
+
+    // TOAST NOTIFICATION SYSTEM
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+
+      const colors = {
+        success: 'bg-emerald-950/95 border-emerald-500/50 text-emerald-200',
+        error: 'bg-rose-950/95 border-rose-500/50 text-rose-200',
+        info: 'bg-charcoal-900/95 border-gold-500/50 text-zinc-100'
+      };
+      const icons = {
+        success: 'fa-circle-check text-emerald-400',
+        error: 'fa-circle-exclamation text-rose-400',
+        info: 'fa-compass text-gold-400'
+      };
+
+      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl border shadow-xl backdrop-blur-md text-xs sm:text-sm font-medium transition-all duration-300 ${colors[type] || colors.info}`;
+      toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-base"></i><span>${message}</span>`;
+
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+  </script>
+</body>
+</html>
